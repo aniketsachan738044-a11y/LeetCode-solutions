@@ -11,20 +11,21 @@
  */
 class Solution {
 public:
-    long long maxTree(TreeNode* root) {
-        if (root == NULL) return LLONG_MIN;
-        return max((long long)root->val, max(maxTree(root->left), maxTree(root->right)));
-    }
-
-    long long minTree(TreeNode* root) {
-        if (root == NULL) return LLONG_MAX;
-        return min((long long)root->val, min(minTree(root->left), minTree(root->right)));
+    void inorder(TreeNode* root, TreeNode* &prev, bool &flag) {
+        if (root == NULL || !flag) return;   // stop early once invalid
+        inorder(root->left, prev, flag);
+        if (prev != NULL && root->val <= prev->val) {
+            flag = false;
+            return;
+        }
+        prev = root;
+        inorder(root->right, prev, flag);
     }
 
     bool isValidBST(TreeNode* root) {
-        if (root == NULL) return true;
-        if (root->val <= maxTree(root->left)) return false;
-        if (root->val >= minTree(root->right)) return false;
-        return isValidBST(root->left) && isValidBST(root->right);
+        TreeNode* prev = NULL;
+        bool flag = true;
+        inorder(root, prev, flag);
+        return flag;
     }
 };
