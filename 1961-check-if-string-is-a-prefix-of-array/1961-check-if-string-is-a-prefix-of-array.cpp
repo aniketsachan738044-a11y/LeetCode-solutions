@@ -1,0 +1,12 @@
+class Solution {
+public:
+    bool isPrefixString(string s, vector<string>& words) {
+        string cur;
+        for (const string& w : words) {
+            cur += w;
+            if (cur.size() == s.size()) return cur == s;
+            if (cur.size() > s.size()) return false;
+        }
+        return false; // all words used, still shorter than s
+    }
+};
